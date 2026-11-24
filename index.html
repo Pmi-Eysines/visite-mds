@@ -411,7 +411,7 @@ setInterval(position,450);
 </style>
 <div id="rdc53" aria-label="Visite du rez-de-chaussée"><div id="rdc53scene" class="scene"></div></div>
 <script id="rdc53logic">(function(){
-const pics={"couloirPhoto":"images/visuel_055.png","ext": "images/visuel_056.png", "hall": "images/visuel_057.jpg", "doors": "images/visuel_058.jpg", "r03": "images/visuel_059.jpg", "r05": "images/visuel_060.png", "plaque": "images/visuel_061.jpg", "key": "images/visuel_062.png"};
+const pics={"couloirPhoto":"images/visuel_055.png","ext": "images/visuel_056.png", "hall": "images/visuel_057.jpg", "doors": "images/visuel_058.jpg", "r03": "images/visuel_059.png", "r05": "images/visuel_060.png", "plaque": "images/visuel_061.jpg", "key": "images/visuel_062.png"};
 const root=document.getElementById('rdc53'),stage=document.getElementById('rdc53scene');
 let page='ext',zoom=false;
 function button(text,cl,style,fn,aria){let b=document.createElement('button');b.textContent=text;b.className=cl;b.style.cssText=style||'';b.setAttribute('aria-label',aria||text);b.onclick=fn;stage.appendChild(b);return b}
@@ -430,9 +430,9 @@ if(p==='couloir'){
   button('←','go','left:10%;bottom:24%',()=>show('doors'),'Vers les bureaux du rez-de-chaussée');
  }
  if(p==='doors')button('↑','go','left:calc(50% - 31px);bottom:12%',()=>show('couloir'),'Franchir les portes vers le couloir');
- if(p==='r05'){
-  // Clé E sur le bureau, visible dans la nouvelle image validée.
-  button('','hitkey','left:27%;top:55%;width:9%;height:10%',()=>openZoom('key'),'Agrandir la clé E posée sur le bureau');
+ if(p==='r03'){
+  // Clé E sur le meuble devant la cafetière : agrandissement uniquement dans le visuel 059.
+  button('','hitkey','left:89%;top:36%;width:8%;height:10%',()=>openZoom('key'),'Agrandir la clé E devant la cafetière');
  }
  if(p!=='ext')button('← Retour','bottom','',()=>show(({hall:'ext',doors:'hall',couloir:'doors',r03:'couloir',r05:'couloir'})[p]));
 }
